@@ -4,13 +4,17 @@ try:
     print("Reading Excel...")
 
     df = pd.read_excel(
-        'national_users_file.xlsb',
+        'updated_tsa_mapping.xlsx',
         sheet_name='Outlet List',
-        engine='pyxlsb',
-        skiprows=1
+        engine='openpyxl',
+        skiprows=4
     )
 
     df.columns = df.columns.str.strip()  # Clean column names
+    print("✅ Excel read successfully!")
+
+    #show columns
+    print("Columns in the DataFrame:",df.columns.tolist())
 
     # Strip and clean values
     for col in ['TSA ID 2', 'Route', 'Point', 'Region', 'Area', 'House', 'TSA Location']:
